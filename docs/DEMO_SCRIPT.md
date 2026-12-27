@@ -4,8 +4,8 @@
 0:42–1:12 — Select a red cell; show the Jungle dependency graph, unavailable Vi/Jarvan IV from preceding games, Xin Zhao and Pantheon from simulated restrictions. Show the minimal conflict explanation and Hall witness.
 1:12–1:40 — Find strategy repair. Show exact before/after (129/133 → 133/133), coach approval, version history and export.
 1:40–2:10 — Reload the original GRID-backed exercise before switching to Draft rehearsal. Run eight policy paths. 2/8 pass; click failed path, inspect the first failing action on the 20-turn timeline. Find sequence repair (2/8 → 4/8). Do not imply all scenarios pass.
-2:10–2:30 — Explain the exact role-matching solver, Hall witness, deletion-based conflict reduction, bounded repair and deterministic policies. Show the actual 36 automated tests.
-2:30–2:45 — Show actual JetBrains development evidence after completing the required IDE work, and actual anonymous coach validation only if collected. Do not claim either before completion.
+2:10–2:30 — Explain the exact role-matching solver, Hall witness, deletion-based conflict reduction, bounded repair and deterministic policies. Show the actual 47 automated tests.
+2:30–2:45 — Show actual JetBrains development evidence showing Junie’s genuine 36-to-44 test improvement and the subsequent 47-test review, and actual anonymous coach validation only if collected. Do not claim either before completion.
 2:45–3:00 — Close: “Test the plan, not your players. DraftCI turns draft preparation into a verifiable, coach-owned workflow.” Show public demo and public repository.
 
 Re-record values if the code changes. No fake coach quotes, timestamps or usage statistics. The final video must be publicly hosted on YouTube.

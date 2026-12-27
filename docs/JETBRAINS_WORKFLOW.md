@@ -1,21 +1,28 @@
-# Required JetBrains development and optional AI workflow bonus
-Current source was built and tested in the available coding workspace, not JetBrains. No JetBrains tools are installed in this environment. Do not represent current implementation as JetBrains-assisted.
+# DraftCI 3.1 — AI-powered workflow story
 
-## Meaningful next engineering task (recommended)
-In WebStorm or IntelliJ IDEA, add an optional opponent role-pool model to the sequence verifier: validate that a completed opponent lineup also has five distinct configured approved roles, without imposing a role assignment on unknown opponent data. Add tests for feasible opponent assignment, duplicated flex constraints and unknown roles. Update the UI to distinguish opponent-model assumptions from results. This is a substantive enhancement to the existing project, not merely opening the IDE.
+**Tool:** JetBrains Junie CLI 26.12.2, Junie Lite (JetBrains AI), run by the entrant on her Mac on 26 December 2026. This was genuine coding-agent work; no claim of WebStorm or Air IDE development is made.
 
-1. Open the source directory in WebStorm (or IntelliJ IDEA with JavaScript support). Configure Node 20+ and Python 3.
-2. Run npm test in the IDE terminal. Use the debugger to inspect constrainedMatch(), the firstFailure trace, or Hall witness. Save actual test output.
-3. If available, use JetBrains Air or Junie to propose the task. Review the diff, correct mistakes, and run the new tests. Save redacted evidence of actual activity: tool version, prompt, diff, test run and commit.
-4. Commit meaningful changes from the IDE. Keep any safe .idea, .air or .junie project configuration selectively; exclude user-specific state and credentials.
-5. Make a public GitHub repo with MIT license, README and source. Deploy the updated demo and ensure judges can open it.
+## Before
+DraftCI 3.0 verified 20 legal pick/ban turns and the coach's own five-role assignment. Opponent feasibility was not represented in the rehearsal engine. The test suite had 36 passing tests.
 
-## Bonus case-study template
-- Before: what was missing and why it mattered.
-- AI/IDE task: exact tool and actual instruction.
-- Output: what was generated, what was incorrect, and human review.
-- Verification: actual test counts, elapsed time if measured, meaningful commit URL.
-- Result: concrete improvement to coach workflow.
-- Screenshots/video: actual tool evidence only; redact sensitive data.
+## Task and AI-assisted development
+The entrant instructed Junie to implement opponent-aware Fearless Draft rehearsal in `dist/sequence.mjs` and `dist/sequence-ui.mjs`, with optional opponent role pools, explicit unknown status, exact role matching, backward compatibility, and at least six regression tests. Junie was instructed to run tests and not commit or disclose credentials or raw GRID data.
 
-Only describe steps that were genuinely performed. Do not upload restricted GRID raw data to agents or repos.
+Junie explored the existing source, established a baseline, added targeted tests, and then modified the sequence engine and UI. Its final captured task result reported three changed files and eight added regression tests. The session reported **3 minutes 42 seconds** for the task and **44 passing, zero failing tests**. The duration is the captured agent task duration, not an independently measured productivity speedup.
+
+| Stage | Tests passing | Evidence |
+|---|---:|---|
+| Original baseline | 36 | Original test suite; Junie session baseline |
+| Junie update | 44 | Captured Junie task result, then independently reproduced from exported patch |
+| Reviewed release | 47 | Additional three targeted cross-team uniqueness regressions, independently run |
+
+## Review and correction
+The submitted patch was applied unchanged and all 44 tests passed independently. The review identified a subtle case: both teams could be individually feasible while requiring the same unpicked champion. An independent follow-up (not attributed to Junie) added a joint ten-role bipartite matching algorithm with required picks and cross-team uniqueness, explicit UI messaging for separate witnesses, and three tests covering rejection, reassignment, and the first failing turn. The final suite passed 47/47.
+
+Patch SHA-256 (entrant-exported original Junie diff): `352e927417141bf77fcc1372c38519ef47cb1fecee2ccf1757ebe20acd149365`.
+
+## Reproduce
+From the public source repository, run `npm test` (Node.js 20+) and open `npm start` in another terminal. In Draft rehearsal, leave opponent pools blank to see the unknown state, then supply the five assumed opponent pools and run the policy suite. No account or secret is required to run DraftCI.
+
+## Why it matters
+A coach can distinguish a feasible own lineup from an unmodeled opponent, test both teams under supplied assumptions, and retain evidence of the first infeasible prefix. The AI agent accelerated a focused extension while preserving the existing interface. Tests and independent review remain essential; simulated role-pool coverage is not a forecast or professional coaching validation.
