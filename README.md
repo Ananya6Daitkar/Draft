@@ -57,7 +57,7 @@ flowchart LR
 | `dist/war-ui.mjs` | Interactive War Room, series planner, match-day brief export |
 | `dist/validation.mjs` | Local timed usability study, voluntary anonymous feedback export |
 | `scripts/grid_profile.py`, `scripts/grid_holdout.py` | Reproducible local aggregate preparation and chronological holdout |
-| `tests/` | 36 deterministic automated tests |
+| `tests/` | 47 deterministic automated tests |
 
 ## Run locally
 
@@ -79,6 +79,7 @@ Open http://localhost:8080. The `dist/` folder may also be served as a static we
 - **Failure reduction:** deletion-based reduction returns an inclusion-minimal conflict set given the configured pools, not necessarily a minimum-cardinality one.
 - **Repair:** bounded combinations of up to two explicitly approved reserve additions, limited to the first 18 eligible candidates, are evaluated against the same checkpoint suite. The coach approves revisions.
 - **Full sequence:** standard tournament pick/ban order, 20 actions; the branch engine expands 2–3 ranked opponent choices across 1–4 enemy turns, then deterministic rollout. Hypothetical enemy role models exclude incompatible paths instead of crediting impossible lineups.
+- **Opponent-aware rehearsal (3.1):** optional role pools model both teams; a joint bipartite matching over ten distinct champions prevents double allocation. Without supplied opponent pools, opponent viability is unknown.
 - **Series projection:** conditional feasible selected paths carry forward both teams' picks. Stops at first infeasible modeled game. Assumes illustrative side alternation; not exhaustive series optimization.
 - **Benchmark:** fixed role-order first-available assignment vs exact matching is an algorithmic baseline, not measured spreadsheet time savings.
 
@@ -103,7 +104,7 @@ python scripts/grid_holdout.py --data-dir ../stl-hackathon-2026-grid-starter --o
 
 ## JetBrains workflow and submission status
 
-The current release was coded and tested in the available coding workspace. Authentic JetBrains IDE development remains mandatory: see [JetBrains engineering workflow](docs/JETBRAINS_WORKFLOW.md). An individual Air Teams account was unable to access the cloud workspace, and although Air CLI installation succeeded, its authorization did not complete. No JetBrains development claim is made. Professional coach research and the public YouTube demo also remain pending; [validation protocol](docs/COACH_VALIDATION.md) and [demo script](docs/DEMO_SCRIPT.md) are included.
+DraftCI 3.1 includes genuine JetBrains Junie CLI development (26.12.2, Junie Lite, on the entrant's Mac). Junie implemented optional opponent role pools, explicit unknown status, and eight regression tests: 36 → 44 passing. The exported patch was independently applied and all 44 tests passed. A subsequent independent review added a joint ten-champion matching safeguard and three regression tests (47/47 passing). See the [AI workflow case study](docs/JETBRAINS_WORKFLOW.md) for the exact division of work, reproducibility steps, timing and limitations. Professional coach research and the public YouTube demo remain pending; [validation protocol](docs/COACH_VALIDATION.md) and [demo script](docs/DEMO_SCRIPT.md) are included.
 
 ## Limitations
 
